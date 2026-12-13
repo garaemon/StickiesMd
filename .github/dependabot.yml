@@ -13,6 +13,11 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    # Only propose releases that are at least a week old, so a compromised
+    # or broken release has time to surface before auto-merge picks it up.
+    # Security updates are not delayed by this.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     assignees:
       - 'garaemon'
@@ -33,6 +38,8 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
     assignees:
       - 'garaemon'
     labels:

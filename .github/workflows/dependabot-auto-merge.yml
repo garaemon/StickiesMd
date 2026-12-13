@@ -1,0 +1,43 @@
+name: Dependabot auto-merge
+
+# Turns on GitHub's auto-merge for Dependabot pull requests that bump a
+# patch or minor version. GitHub then merges the pull request by itself once
+# the required status checks (branch protection on main) pass, so CI still
+# gates every merge. Major bumps are left for a human to review.
+#
+# The one-week cooldown lives in .github/dependabot.yml, so Dependabot never
+# opens a version-update pull request for a release younger than that.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable-auto-merge:
+    name: Enable auto-merge
+    runs-on: ubuntu-slim
+    # Only Dependabot's own pull requests in this repository, never a fork's.
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.repository == 'garaemon/StickiesMd'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        # Pinned by commit SHA because this job runs with contents:write.
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98  # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable auto-merge for patch and minor updates
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        # Squash matches how the existing Dependabot pull requests were merged.
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
