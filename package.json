@@ -31,7 +31,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.2",
     "@lezer/highlight": "^1.2.5",
-    "chokidar": "^6.0.0",
+    "chokidar": "^6.0.1",
     "electron-store": "^12.0.0",
     "uuid": "^14.0.3"
   },
