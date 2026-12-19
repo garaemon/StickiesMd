@@ -1,0 +1,8 @@
+// Configuration for audit-ci v8, which accepts options only through a config file.
+{
+  "$schema": "https://raw.githubusercontent.com/IBM/audit-ci/main/docs/schema.json",
+  // Fail on high and critical advisories.
+  "high": true,
+  // Audit production dependencies only.
+  "skip-dev": true
+}
