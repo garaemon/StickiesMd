@@ -128,7 +128,7 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
 
       - name: Check for known vulnerabilities (production deps)
-        run: npx audit-ci --high --skip-dev
+        run: npx audit-ci@8.0.1 --config ./audit-ci.jsonc
 
   dependency-review:
     name: Dependency Review
